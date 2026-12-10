@@ -1,0 +1,51 @@
+{
+  "$schema": "../framework.schema.json",
+  "name": "qbcore",
+  "description": "QBCore framework (qb-core) and qb-inventory. Player functions live under Player.Functions.*.",
+  "callbacks": {
+    "register": [
+      { "pattern": "QBCore.Functions.CreateCallback", "nameArg": 0, "handlerArg": 1, "sourceParam": 0, "clientParamsFrom": 2 }
+    ],
+    "trigger": [
+      { "pattern": "QBCore.Functions.TriggerCallback", "nameArg": 0, "payloadFrom": 2 }
+    ]
+  },
+  "sinks": [
+    { "pattern": "*.Functions.AddMoney", "kind": "reward", "sensitiveArgs": [0, 1], "label": "Player.Functions.AddMoney" },
+    { "pattern": "*.Functions.SetMoney", "kind": "reward", "sensitiveArgs": [0, 1], "label": "Player.Functions.SetMoney" },
+    { "pattern": "*.Functions.AddItem", "kind": "reward", "sensitiveArgs": [0, 1], "label": "Player.Functions.AddItem" },
+    { "pattern": "*.Functions.SetJob", "kind": "privilege", "sensitiveArgs": [0, 1], "label": "Player.Functions.SetJob" },
+    { "pattern": "*.Functions.SetGang", "kind": "privilege", "sensitiveArgs": [0, 1], "label": "Player.Functions.SetGang" },
+    { "pattern": "*.Functions.SetMetaData", "kind": "state", "sensitiveArgs": [0, 1], "keyArg": 0, "label": "Player.Functions.SetMetaData" },
+    { "pattern": "*.Functions.RemoveMoney", "kind": "charge", "sensitiveArgs": [1], "label": "Player.Functions.RemoveMoney" },
+    { "pattern": "*.Functions.RemoveItem", "kind": "consume", "sensitiveArgs": [], "label": "Player.Functions.RemoveItem" },
+    { "pattern": "*.AddMoney", "kind": "reward", "sensitiveArgs": [0, 1], "label": "Player:AddMoney" },
+    { "pattern": "*.SetMoney", "kind": "reward", "sensitiveArgs": [0, 1], "label": "Player:SetMoney" },
+    { "pattern": "*.SetJob", "kind": "privilege", "sensitiveArgs": [0, 1], "label": "Player:SetJob" },
+    { "pattern": "*.SetGang", "kind": "privilege", "sensitiveArgs": [0, 1], "label": "Player:SetGang" },
+    { "pattern": "*.SetMetaData", "kind": "state", "sensitiveArgs": [0, 1], "keyArg": 0, "label": "Player:SetMetaData" },
+    { "pattern": "*.RemoveMoney", "kind": "charge", "sensitiveArgs": [1], "label": "Player:RemoveMoney" },
+    { "pattern": "exports.qb-inventory.AddItem", "kind": "reward", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "qb-inventory:AddItem" },
+    { "pattern": "exports.qb-inventory.RemoveItem", "kind": "consume", "sensitiveArgs": [], "targetArg": 0, "label": "qb-inventory:RemoveItem" },
+    { "pattern": "exports.qb-banking.AddMoney", "kind": "reward", "sensitiveArgs": [1], "label": "qb-banking:AddMoney (society/shared account)" },
+    { "pattern": "exports.qb-banking.RemoveMoney", "kind": "charge", "sensitiveArgs": [1], "label": "qb-banking:RemoveMoney (society/shared account)" },
+    { "pattern": "exports.qs-inventory.AddItem", "kind": "reward", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "qs-inventory:AddItem" }
+  ],
+  "playerGetters": [
+    { "pattern": "QBCore.Functions.GetPlayer", "idArg": 0 },
+    { "pattern": "exports.qb-core.GetPlayer", "idArg": 0 },
+    { "pattern": "exports.qb-core.GetPlayerByCitizenId", "idArg": 0 },
+    { "pattern": "exports.qb-core.GetOfflinePlayerByCitizenId", "idArg": 0 },
+    { "pattern": "QBCore.Functions.GetPlayerByCitizenId", "idArg": 0 },
+    { "pattern": "QBCore.Functions.GetOfflinePlayerByCitizenId", "idArg": 0 },
+    { "pattern": "QBCore.Functions.GetPlayerByPhone", "idArg": 0 }
+  ],
+  "transparent": [],
+  "sanitizers": [],
+  "validators": {
+    "distance": [],
+    "permission": ["QBCore.Functions.HasPermission", "*.Functions.HasPermission", "*.PlayerData.job", "*.PlayerData.gang", "*.job", "*.gang"],
+    "cooldown": [],
+    "item": ["*.Functions.GetItemByName", "*.Functions.GetItemsByName", "QBCore.Functions.HasItem", "exports.qb-inventory.HasItem", "exports.qb-inventory.GetItemByName", "exports.qb-inventory.GetItemCount", "*.PlayerData.money", "*.Functions.GetMoney"]
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.sarif
+netguard-report.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

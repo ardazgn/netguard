@@ -1,0 +1,29 @@
+{
+  "$schema": "../framework.schema.json",
+  "name": "qbox",
+  "description": "Qbox (qbx_core) exports. Qbox also keeps the QBCore Player.Functions API and uses ox_lib callbacks.",
+  "sinks": [
+    { "pattern": "exports.qbx_core.AddMoney", "kind": "reward", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "qbx_core:AddMoney" },
+    { "pattern": "exports.qbx_core.SetMoney", "kind": "reward", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "qbx_core:SetMoney" },
+    { "pattern": "exports.qbx_core.SetJob", "kind": "privilege", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "qbx_core:SetJob" },
+    { "pattern": "exports.qbx_core.AddPlayerToJob", "kind": "privilege", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "qbx_core:AddPlayerToJob" },
+    { "pattern": "exports.qbx_core.SetPlayerPrimaryJob", "kind": "privilege", "sensitiveArgs": [1], "targetArg": 0, "label": "qbx_core:SetPlayerPrimaryJob" },
+    { "pattern": "exports.qbx_core.SetGang", "kind": "privilege", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "qbx_core:SetGang" },
+    { "pattern": "exports.qbx_core.AddPlayerToGang", "kind": "privilege", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "qbx_core:AddPlayerToGang" },
+    { "pattern": "exports.qbx_core.SetMetadata", "kind": "state", "sensitiveArgs": [1, 2], "keyArg": 1, "targetArg": 0, "label": "qbx_core:SetMetadata" },
+    { "pattern": "exports.qbx_core.RemoveMoney", "kind": "charge", "sensitiveArgs": [2], "targetArg": 0, "label": "qbx_core:RemoveMoney" }
+  ],
+  "playerGetters": [
+    { "pattern": "exports.qbx_core.GetPlayer", "idArg": 0 },
+    { "pattern": "exports.qbx_core.GetPlayerByCitizenId", "idArg": 0 },
+    { "pattern": "exports.qbx_core.GetOfflinePlayer", "idArg": 0 }
+  ],
+  "transparent": [],
+  "sanitizers": [],
+  "validators": {
+    "distance": [],
+    "permission": ["exports.qbx_core.HasPrimaryGroup", "exports.qbx_core.HasGroup", "exports.qbx_core.GetGroups", "IsPlayerAceAllowed"],
+    "cooldown": [],
+    "item": ["exports.qbx_core.GetMoney"]
+  }
+}

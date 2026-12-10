@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "netguard framework definition",
+  "description": "Describes framework functions netguard should understand. Patterns are dotted callee paths: method calls (a:b) are normalised to a.b, exports['x']:Fn becomes exports.x.Fn, and * matches one or more leading path segments.",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "events": {
+      "type": "object",
+      "properties": {
+        "register": { "type": "array", "items": { "$ref": "#/definitions/eventRegister" } },
+        "handle": { "type": "array", "items": { "$ref": "#/definitions/eventRegister" } },
+        "trigger": { "type": "array", "items": { "$ref": "#/definitions/trigger" } }
+      }
+    },
+    "callbacks": {
+      "type": "object",
+      "properties": {
+        "register": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pattern", "nameArg", "handlerArg", "sourceParam", "clientParamsFrom"],
+            "properties": {
+              "pattern": { "type": "string" },
+              "nameArg": { "type": "integer" },
+              "handlerArg": { "type": "integer" },
+              "sourceParam": { "type": "integer", "description": "Handler parameter index holding the caller's server id." },
+              "clientParamsFrom": { "type": "integer", "description": "First handler parameter index whose value is sent by the client." }
+            }
+          }
+        },
+        "trigger": { "type": "array", "items": { "$ref": "#/definitions/trigger" } }
+      }
+    },
+    "sinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "kind", "sensitiveArgs"],
+        "properties": {
+          "pattern": { "type": "string" },
+          "kind": {
+            "enum": ["reward", "privilege", "state", "charge", "consume", "exec", "eventname", "sql"],
+            "description": "reward/privilege/state/charge → NG001/NG006; consume → only counts as validation for NG003; exec/eventname/sql → NG005."
+          },
+          "sensitiveArgs": { "type": "array", "items": { "type": "integer" }, "description": "0-based argument indexes that must not be client-controlled." },
+          "targetArg": { "type": "integer", "description": "Argument index holding the player/inventory that receives the effect." },
+          "keyArg": { "type": "integer", "description": "For kind=state: argument index of the metadata key. A client-chosen key is high severity; a client-chosen value alone is low." },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "broadcast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "targetArg", "payloadFrom"],
+        "properties": {
+          "pattern": { "type": "string" },
+          "targetArg": { "type": "integer" },
+          "payloadFrom": { "type": "integer" }
+        }
+      }
+    },
+    "playerGetters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "idArg"],
+        "properties": { "pattern": { "type": "string" }, "idArg": { "type": "integer" } }
+      }
+    },
+    "transparent": { "type": "array", "items": { "type": "string" }, "description": "Functions whose result is client-controlled when any argument is." },
+    "sanitizers": { "type": "array", "items": { "type": "string" }, "description": "Functions that bound a value when given at least one server-side argument." },
+    "validators": {
+      "type": "object",
+      "description": "Call or member paths that count as validation for NG003. Strings starting with (?i) are case-insensitive regular expressions matched against the last path segment.",
+      "properties": {
+        "distance": { "type": "array", "items": { "type": "string" } },
+        "permission": { "type": "array", "items": { "type": "string" } },
+        "cooldown": { "type": "array", "items": { "type": "string" } },
+        "item": { "type": "array", "items": { "type": "string" } },
+        "custom": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "definitions": {
+    "eventRegister": {
+      "type": "object",
+      "required": ["pattern", "nameArg", "handlerArg"],
+      "properties": {
+        "pattern": { "type": "string" },
+        "nameArg": { "type": "integer" },
+        "handlerArg": { "type": "integer" }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "required": ["pattern", "nameArg", "payloadFrom"],
+      "properties": {
+        "pattern": { "type": "string" },
+        "nameArg": { "type": "integer" },
+        "payloadFrom": { "type": "integer" }
+      }
+    }
+  }
+}

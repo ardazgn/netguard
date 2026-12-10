@@ -1,0 +1,10 @@
+export { scanPath, scanSources, shouldFail, collectFiles, type ScanOptions, type VirtualFile } from './scanner.js';
+export { parseLua, type ParseResult } from './lua/parse.js';
+export { preprocess } from './lua/preprocess.js';
+export { loadConfig, defaultConfig, validateConfig, type NetguardConfig } from './config.js';
+export { defaultFrameworks, buildFrameworkSet, loadFrameworkFiles, type FrameworkSet } from './frameworks.js';
+export { formatPretty } from './report/pretty.js';
+export { formatJson } from './report/json.js';
+export { formatSarif, buildSarif } from './report/sarif.js';
+export { RULES, RULES_BY_ID, type RuleMeta } from './rules.js';
+export type { Finding, ParseWarning, ScanResult, Severity, Confidence } from './types.js';

@@ -1,0 +1,31 @@
+{
+  "$schema": "../framework.schema.json",
+  "name": "ox",
+  "description": "Overextended resources: ox_lib callbacks/helpers and ox_inventory exports.",
+  "callbacks": {
+    "register": [
+      { "pattern": "lib.callback.register", "nameArg": 0, "handlerArg": 1, "sourceParam": 0, "clientParamsFrom": 1 }
+    ],
+    "trigger": [
+      { "pattern": "lib.callback.await", "nameArg": 0, "payloadFrom": 2 },
+      { "pattern": "lib.callback", "nameArg": 0, "payloadFrom": 3 }
+    ]
+  },
+  "sinks": [
+    { "pattern": "exports.ox_inventory.AddItem", "kind": "reward", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "ox_inventory:AddItem" },
+    { "pattern": "exports.ox_inventory.SetItem", "kind": "reward", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "ox_inventory:SetItem" },
+    { "pattern": "exports.ox_inventory.RemoveItem", "kind": "consume", "sensitiveArgs": [], "targetArg": 0, "label": "ox_inventory:RemoveItem" },
+    { "pattern": "Inventory.AddItem", "kind": "reward", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "Inventory.AddItem (ox_inventory internal)" },
+    { "pattern": "Inventory.SetItem", "kind": "reward", "sensitiveArgs": [1, 2], "targetArg": 0, "label": "Inventory.SetItem (ox_inventory internal)" },
+    { "pattern": "Inventory.RemoveItem", "kind": "consume", "sensitiveArgs": [], "targetArg": 0, "label": "Inventory.RemoveItem (ox_inventory internal)" }
+  ],
+  "playerGetters": [],
+  "transparent": [],
+  "sanitizers": [],
+  "validators": {
+    "distance": ["lib.zones.*", "*.contains", "*.isPointInside"],
+    "permission": ["lib.getPlayerGroups", "*.hasGroup", "*.getGroup", "IsPlayerAceAllowed"],
+    "cooldown": [],
+    "item": ["exports.ox_inventory.Search", "exports.ox_inventory.GetItemCount", "exports.ox_inventory.GetItem", "exports.ox_inventory.GetSlot", "exports.ox_inventory.GetSlotWithItem", "exports.ox_inventory.CanCarryItem", "exports.ox_inventory.CanSwapItem", "Inventory.Search", "Inventory.GetItem", "Inventory.GetItemCount", "Inventory.CanCarryItem"]
+  }
+}

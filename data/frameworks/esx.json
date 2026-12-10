@@ -1,0 +1,47 @@
+{
+  "$schema": "../framework.schema.json",
+  "name": "esx",
+  "description": "ESX / ESX Legacy (es_extended). xPlayer functions are called with a dot (xPlayer.addMoney).",
+  "callbacks": {
+    "register": [
+      { "pattern": "ESX.RegisterServerCallback", "nameArg": 0, "handlerArg": 1, "sourceParam": 0, "clientParamsFrom": 2 },
+      { "pattern": "xLib.callback.register", "nameArg": 0, "handlerArg": 1, "sourceParam": 0, "clientParamsFrom": 1 },
+      { "pattern": "xLib.callback.registerCompat", "nameArg": 0, "handlerArg": 1, "sourceParam": 0, "clientParamsFrom": 2 }
+    ],
+    "trigger": [
+      { "pattern": "ESX.TriggerServerCallback", "nameArg": 0, "payloadFrom": 2 },
+      { "pattern": "xLib.callback.await", "nameArg": 0, "payloadFrom": 2 },
+      { "pattern": "xLib.callback", "nameArg": 0, "payloadFrom": 3 }
+    ]
+  },
+  "sinks": [
+    { "pattern": "*.addMoney", "kind": "reward", "sensitiveArgs": [0], "label": "xPlayer.addMoney" },
+    { "pattern": "*.addAccountMoney", "kind": "reward", "sensitiveArgs": [0, 1], "label": "xPlayer.addAccountMoney" },
+    { "pattern": "*.addInventoryItem", "kind": "reward", "sensitiveArgs": [0, 1], "label": "xPlayer.addInventoryItem" },
+    { "pattern": "*.addWeapon", "kind": "reward", "sensitiveArgs": [0, 1], "label": "xPlayer.addWeapon" },
+    { "pattern": "*.addWeaponAmmo", "kind": "reward", "sensitiveArgs": [0, 1], "label": "xPlayer.addWeaponAmmo" },
+    { "pattern": "*.addWeaponComponent", "kind": "reward", "sensitiveArgs": [0, 1], "label": "xPlayer.addWeaponComponent" },
+    { "pattern": "*.setMoney", "kind": "reward", "sensitiveArgs": [0], "label": "xPlayer.setMoney" },
+    { "pattern": "*.setAccountMoney", "kind": "reward", "sensitiveArgs": [0, 1], "label": "xPlayer.setAccountMoney" },
+    { "pattern": "*.setInventoryItem", "kind": "reward", "sensitiveArgs": [0, 1], "label": "xPlayer.setInventoryItem" },
+    { "pattern": "*.setJob", "kind": "privilege", "sensitiveArgs": [0, 1], "label": "xPlayer.setJob" },
+    { "pattern": "*.setGroup", "kind": "privilege", "sensitiveArgs": [0], "label": "xPlayer.setGroup" },
+    { "pattern": "*.removeMoney", "kind": "charge", "sensitiveArgs": [0], "label": "xPlayer.removeMoney" },
+    { "pattern": "*.removeAccountMoney", "kind": "charge", "sensitiveArgs": [1], "label": "xPlayer.removeAccountMoney" },
+    { "pattern": "*.removeInventoryItem", "kind": "consume", "sensitiveArgs": [], "label": "xPlayer.removeInventoryItem" },
+    { "pattern": "*.removeWeapon", "kind": "consume", "sensitiveArgs": [], "label": "xPlayer.removeWeapon" }
+  ],
+  "playerGetters": [
+    { "pattern": "ESX.GetPlayerFromId", "idArg": 0 },
+    { "pattern": "ESX.GetPlayerFromIdentifier", "idArg": 0 },
+    { "pattern": "ESX.Player", "idArg": 0 }
+  ],
+  "transparent": ["ESX.Math.Round", "ESX.Math.Trim", "ESX.Math.GroupDigits"],
+  "sanitizers": [],
+  "validators": {
+    "distance": [],
+    "permission": ["*.getJob", "*.getGroup", "*.job", "*.group"],
+    "cooldown": [],
+    "item": ["*.getInventoryItem", "*.hasItem", "*.getWeapon", "*.hasWeapon", "*.canCarryItem", "*.canSwapItem", "*.getMoney", "*.getAccount"]
+  }
+}

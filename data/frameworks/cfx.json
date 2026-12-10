@@ -1,0 +1,57 @@
+{
+  "$schema": "../framework.schema.json",
+  "name": "cfx",
+  "description": "Core FiveM / CitizenFX runtime: net event registration and triggers, dangerous natives, Lua builtins and common MySQL wrappers.",
+  "events": {
+    "register": [
+      { "pattern": "RegisterNetEvent", "nameArg": 0, "handlerArg": 1 },
+      { "pattern": "RegisterServerEvent", "nameArg": 0, "handlerArg": 1 }
+    ],
+    "handle": [
+      { "pattern": "AddEventHandler", "nameArg": 0, "handlerArg": 1 }
+    ],
+    "trigger": [
+      { "pattern": "TriggerServerEvent", "nameArg": 0, "payloadFrom": 1 },
+      { "pattern": "TriggerLatentServerEvent", "nameArg": 0, "payloadFrom": 2 }
+    ]
+  },
+  "sinks": [
+    { "pattern": "load", "kind": "exec", "sensitiveArgs": [0], "label": "load" },
+    { "pattern": "loadstring", "kind": "exec", "sensitiveArgs": [0], "label": "loadstring" },
+    { "pattern": "loadfile", "kind": "exec", "sensitiveArgs": [0], "label": "loadfile" },
+    { "pattern": "dofile", "kind": "exec", "sensitiveArgs": [0], "label": "dofile" },
+    { "pattern": "ExecuteCommand", "kind": "exec", "sensitiveArgs": [0], "label": "ExecuteCommand" },
+    { "pattern": "os.execute", "kind": "exec", "sensitiveArgs": [0], "label": "os.execute" },
+    { "pattern": "io.popen", "kind": "exec", "sensitiveArgs": [0], "label": "io.popen" },
+    { "pattern": "io.open", "kind": "exec", "sensitiveArgs": [0], "label": "io.open" },
+    { "pattern": "SaveResourceFile", "kind": "exec", "sensitiveArgs": [0, 1], "label": "SaveResourceFile" },
+    { "pattern": "TriggerEvent", "kind": "eventname", "sensitiveArgs": [0], "label": "TriggerEvent" },
+    { "pattern": "TriggerClientEvent", "kind": "eventname", "sensitiveArgs": [0], "targetArg": 1, "label": "TriggerClientEvent" },
+    { "pattern": "TriggerLatentClientEvent", "kind": "eventname", "sensitiveArgs": [0], "targetArg": 1, "label": "TriggerLatentClientEvent" },
+
+    { "pattern": "MySQL.*", "kind": "sql", "sensitiveArgs": [0], "label": "MySQL query" },
+    { "pattern": "exports.oxmysql.*", "kind": "sql", "sensitiveArgs": [0], "label": "oxmysql query" },
+    { "pattern": "exports.ghmattimysql.*", "kind": "sql", "sensitiveArgs": [0], "label": "ghmattimysql query" },
+    { "pattern": "exports.mysql-async.*", "kind": "sql", "sensitiveArgs": [0], "label": "mysql-async query" }
+  ],
+  "broadcast": [
+    { "pattern": "TriggerClientEvent", "targetArg": 1, "payloadFrom": 2 },
+    { "pattern": "TriggerLatentClientEvent", "targetArg": 1, "payloadFrom": 3 }
+  ],
+  "transparent": [
+    "pairs", "ipairs", "next",
+    "tonumber", "tostring", "math.floor", "math.ceil", "math.abs", "math.tointeger", "math.round", "math.fmod",
+    "string.*", "table.unpack", "table.concat", "unpack", "json.decode", "select", "msgpack.unpack",
+    "*.lower", "*.upper", "*.gsub", "*.sub", "*.format", "*.trim", "*.rep", "*.reverse",
+    "vector3", "vector2", "vector4", "vec3", "vec"
+  ],
+  "sanitizers": ["math.min", "math.clamp", "lib.math.clamp"],
+  "playerGetters": [],
+  "validators": {
+    "distance": ["GetEntityCoords", "Vdist", "Vdist2", "GetDistanceBetweenCoords", "*.getCoords", "*.GetCoords", "*.distance", "#vector"],
+    "permission": ["IsPlayerAceAllowed", "IsPrincipalAceAllowed"],
+    "cooldown": ["os.time", "os.clock", "os.difftime", "GetGameTimer"],
+    "item": [],
+    "custom": ["(?i)(check|valid|verify|canafford|canuse|canbuy|cancarry|isallowed|hasaccess|haspermission|isnear|isclose|inzone|isinzone|distance|cooldown|ratelimit|throttle|antispam|anticheat)"]
+  }
+}
