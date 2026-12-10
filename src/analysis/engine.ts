@@ -402,7 +402,8 @@ function analyzeHandler(h: Handler, fw: FrameworkSet): Finding[] {
 
   for (const st of h.fn.body ?? []) visit(st);
 
-  if (process.env.NETGUARD_DEBUG) {
+  // `typeof` guard: the scanner also runs in browsers (ardaozgun.com/scan), where there is no `process`.
+  if (typeof process !== 'undefined' && process.env?.NETGUARD_DEBUG) {
     process.stderr.write(
       `[netguard:debug] ${h.kind} '${h.event.display}' ${h.regUnit.rel}:${lineOf(h.regNode)} sinks=${sinkLabels.join(',') || '-'} `+
         `usesSource=${usesSource} evidence=${[...new Set(evidence)].slice(0, 4).join(' | ') || '-'}\n`,
